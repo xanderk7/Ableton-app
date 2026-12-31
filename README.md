@@ -31,7 +31,7 @@ library, en maak social media video's (waveform + producer tag) om te posten.
    die Supabase toont (`https://<project>.supabase.co/auth/v1/callback`).
 4. Ga naar **Authentication → URL Configuration** en zet de **Site URL** en
    **Redirect URLs** op je GitHub Pages-URL, bijvoorbeeld:
-   `https://<jouw-gebruikersnaam>.github.io/ableton-app/`
+   `https://<jouw-gebruikersnaam>.github.io/Ableton-app/`
 5. Ga naar **Project Settings → API** en kopieer de **Project URL** en de
    **anon public key**. Die heb je zo nodig.
 
@@ -68,9 +68,9 @@ bouwt de app en publiceert hem naar GitHub Pages bij elke push naar `main`.
 3. Push naar `main` (of draai de workflow handmatig via **Actions → Deploy
    to GitHub Pages → Run workflow**).
 4. Je app staat na een paar minuten op
-   `https://<jouw-gebruikersnaam>.github.io/ableton-app/`.
+   `https://<jouw-gebruikersnaam>.github.io/Ableton-app/`.
 
-Let op: als je repo een andere naam dan `ableton-app` heeft, pas dan `base`
+Let op: als je repo een andere naam dan `Ableton-app` heeft (hoofdlettergevoelig!), pas dan `base`
 in [`vite.config.ts`](vite.config.ts) aan naar `/<jouw-repo-naam>/`.
 
 De app gebruikt een hash-router (`#/library`, `#/upload`, ...), zodat er geen
