@@ -31,18 +31,6 @@ create policy "Profiles are deletable by their owner"
   on public.profiles for delete
   using (auth.uid() = id);
 
--- Public profiles are readable by anyone when at least one of their beats is public,
--- so a shared beat link can show the producer tag without exposing anything else.
-create policy "Profiles of public beats are viewable by anyone"
-  on public.profiles for select
-  using (
-    exists (
-      select 1 from public.beats
-      where public.beats.user_id = public.profiles.id
-        and public.beats.is_public = true
-    )
-  );
-
 -- Automatically create a profile row when a new auth user signs up.
 create or replace function public.handle_new_user()
 returns trigger
@@ -109,6 +97,20 @@ create policy "Beats are updatable by their owner"
 create policy "Beats are deletable by their owner"
   on public.beats for delete
   using (auth.uid() = user_id);
+
+-- Public profiles are readable by anyone when at least one of their beats is
+-- public, so a shared beat link can show the producer tag without exposing
+-- anything else. This has to come after public.beats exists, since the
+-- policy references it.
+create policy "Profiles of public beats are viewable by anyone"
+  on public.profiles for select
+  using (
+    exists (
+      select 1 from public.beats
+      where public.beats.user_id = public.profiles.id
+        and public.beats.is_public = true
+    )
+  );
 
 -- ---------------------------------------------------------------------------
 -- storage: private "beats" bucket, files stored under {user_id}/...
